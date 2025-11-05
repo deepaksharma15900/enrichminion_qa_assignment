@@ -1,0 +1,549 @@
+{
+  "info": {
+    "name": "EnrichMinion API Tests - Placeholder",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Signup - valid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/auth/signup",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "signup"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"QA Test\",\n  \"email\": \"testuser@example.com\",\n  \"password\": \"Test@12345\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Expect status 201', ()=> pm.expect(pm.response.code).to.be.oneOf([201]))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Signup - duplicate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/auth/signup",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "signup"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"QA Test\",\n  \"email\": \"testuser@example.com\",\n  \"password\": \"Test@12345\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Expect status 409', ()=> pm.expect(pm.response.code).to.be.oneOf([409]))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login - valid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/auth/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"testuser@example.com\",\n  \"password\": \"Test@12345\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Expect status 200', ()=> pm.expect(pm.response.code).to.be.oneOf([200]))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login - invalid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/auth/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"testuser@example.com\",\n  \"password\": \"wrong\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Expect status 401', ()=> pm.expect(pm.response.code).to.be.oneOf([401]))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Refresh token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/auth/refresh",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "refresh"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Expect status 200', ()=> pm.expect(pm.response.code).to.be.oneOf([200]))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/user/profile",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "user",
+            "profile"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Expect status 200', ()=> pm.expect(pm.response.code).to.be.oneOf([200]))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enrich - single",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/enrich/lookup",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "enrich",
+            "lookup"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"sample@example.com\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Expect status 200', ()=> pm.expect(pm.response.code).to.be.oneOf([200]))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enrich - single - not found",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/enrich/lookup",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "enrich",
+            "lookup"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"notfound@example.com\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Expect status 404', ()=> pm.expect(pm.response.code).to.be.oneOf([404]))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enrich - bulk upload",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/enrich/bulk",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "enrich",
+            "bulk"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Expect status 202', ()=> pm.expect(pm.response.code).to.be.oneOf([202]))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enrich job status",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/enrich/job/{{jobId}}/status",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "enrich",
+            "job",
+            "{{jobId}}",
+            "status"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Expect status 200', ()=> pm.expect(pm.response.code).to.be.oneOf([200]))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify email - valid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/verify/email",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "verify",
+            "email"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user@example.com\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Expect status 200', ()=> pm.expect(pm.response.code).to.be.oneOf([200]))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify email - invalid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/verify/email",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "verify",
+            "email"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"abc@\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Expect status 400', ()=> pm.expect(pm.response.code).to.be.oneOf([400]))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Protected endpoint - no auth",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/user/profile",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "user",
+            "profile"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Expect status 401', ()=> pm.expect(pm.response.code).to.be.oneOf([401]))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Third-party timeout simulation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/enrich/lookup",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "enrich",
+            "lookup"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"timeout@example.com\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Expect status 502', ()=> pm.expect(pm.response.code).to.be.oneOf([502]))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Error schema - malformed JSON",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/enrich/lookup",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "enrich",
+            "lookup"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{malformed_json}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Expect status 400', ()=> pm.expect(pm.response.code).to.be.oneOf([400]))"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
